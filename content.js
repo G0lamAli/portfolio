@@ -79,6 +79,17 @@ window.SITE = {
       description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
     },
     {
+      title: "Topaz — Website Launch",
+      category: "SaaS & Motion",
+      niche: "Website Promo",
+      client: "Topaz (my business)",
+      length: "1:15",
+      quality: "1080p",
+      thumb: "assets/thumbs/topaz-website-launch.jpg",
+      file: "assets/videos/topaz-website-launch.mp4",
+      description: "SaaS-style launch video for my shop's new website — UI walkthrough, product search, checkout, payment options and order tracking."
+    },
+    {
       title: "Crypto Bot — Product Animation",
       category: "SaaS & Motion",
       niche: "Motion Graphics",
