@@ -1,0 +1,231 @@
+/* Builds the page from content.js. You don't need to edit this file. */
+(function () {
+  const S = window.SITE;
+  const $ = (sel) => document.querySelector(sel);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const waLink = (msg) => `https://wa.me/${S.contact.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+
+  /* ---------- simple text bindings ---------- */
+  document.querySelectorAll('[data-bind]').forEach((n) => { n.textContent = S[n.dataset.bind] || ''; });
+  document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(`Hi ${S.name.split(' ')[0]}, I saw your portfolio.`); });
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- hero ---------- */
+  const h1 = $('#headline');
+  h1.append(document.createTextNode(S.headline[0]), el('span', '', S.headline[1]));
+  $('#heroPhoto').src = S.photo;
+  if (!S.available) $('#avail').remove();
+
+  /* ---------- brands ---------- */
+  S.brands.forEach((b) => $('#brands').append(el('li', '', b)));
+
+  /* ---------- videos ---------- */
+  const grid = $('#videoGrid');
+  const showFirst = S.showFirst || 6;
+  S.videos.forEach((v, i) => {
+    const card = el('button', 'vcard reveal' + (v.vertical ? ' vertical' : ''));
+    card.setAttribute('aria-label', `Play ${v.title}`);
+    const th = el('div', 'vthumb');
+    if (v.vertical) { const b = el('img', 'blur'); b.src = v.thumb; b.alt = ''; b.loading = 'lazy'; th.append(b); }
+    const img = el('img', 'main'); img.src = v.thumb; img.alt = ''; img.loading = i < 3 ? 'eager' : 'lazy';
+    th.append(img, el('span', 'play'));
+    if (v.niche) th.append(el('span', 'badge', v.niche));
+    if (v.length) th.append(el('span', 'len', v.length));
+    if (v.before) th.append(el('span', 'ba-tag', 'Before / After'));
+    const meta = el('div', 'vmeta');
+    meta.append(el('h3', '', v.title), el('p', '', v.client || ''));
+    card.append(th, meta);
+    card.addEventListener('click', () => openVideo(v));
+    grid.append(card);
+  });
+
+  // filters + "See all videos"
+  // "All" shows only the first few (mixed niches); a category shows all of its videos.
+  const more = $('#moreVideos');
+  const cards = [...grid.children];
+  const catsOf = (v) => [].concat(v.category || []);
+  // buttons: the order in S.categories first, then any new category found on a video
+  const used = new Set(S.videos.flatMap(catsOf));
+  const catList = [...(S.categories || []).filter((c) => used.has(c)), ...[...used].filter((c) => !(S.categories || []).includes(c))];
+  const filters = $('#filters');
+  if (filters) ['all', ...catList].forEach((c) => {
+    const b = el('button', c === 'all' ? 'on' : '', c === 'all' ? 'All' : c);
+    b.dataset.f = c; b.setAttribute('aria-pressed', c === 'all');
+    filters.append(b);
+  });
+  let filter = 'all', expanded = false;
+  const applyFilter = () => {
+    cards.forEach((c, i) => {
+      const show = filter === 'all' ? (expanded || i < showFirst) : catsOf(S.videos[i]).includes(filter);
+      c.hidden = !show;
+      if (show) c.classList.add('in');
+    });
+    if (more) more.hidden = !(filter === 'all' && !expanded && S.videos.length > showFirst);
+  };
+  if (more) more.addEventListener('click', () => { expanded = true; applyFilter(); });
+  if (filters) filters.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    filters.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    filter = b.dataset.f; applyFilter();
+  });
+  applyFilter();
+
+  /* ---------- designs ---------- */
+  S.designs.forEach((d) => {
+    const card = el('button', 'dcard reveal' + (d.wide ? ' wide' : ''));
+    card.setAttribute('aria-label', `View ${d.title}`);
+    const box = el('div', 'dimg'); const img = el('img'); img.src = d.image; img.alt = d.title; img.loading = 'lazy';
+    box.append(img);
+    card.append(box, el('h3', '', d.title), el('p', '', `${d.kind} · ${d.client}`));
+    card.addEventListener('click', () => openImage(d));
+    $('#designGrid').append(card);
+  });
+
+  /* ---------- channel ---------- */
+  const C = S.channel;
+  $('#channelName').textContent = C.name;
+  $('#channelAbout').textContent = C.about;
+  $('#channelIg').href = C.instagram;
+  $('#channelFb').href = C.facebook;
+  C.videos.forEach((v) => {
+    const card = el('button', 'vcard reveal');
+    card.setAttribute('aria-label', `Play ${v.title}`);
+    const th = el('div', 'vthumb');
+    const img = el('img', 'main'); img.src = v.thumb; img.alt = ''; img.loading = 'lazy';
+    th.append(img, el('span', 'play'), el('span', 'badge', v.platform));
+    if (v.length) th.append(el('span', 'len', v.length));
+    const meta = el('div', 'vmeta'); meta.append(el('h3', '', v.title));
+    card.append(th, meta);
+    card.addEventListener('click', () => openVideo({ ...v, client: `${C.name} · ${v.platform}` }));
+    $('#reels').append(card);
+  });
+
+  /* ---------- services & tools ---------- */
+  S.services.forEach((s) => {
+    const c = el('article', 'svc reveal');
+    c.append(el('span', 'grp', s.group), el('h3', '', s.title), el('p', '', s.text));
+    $('#services-list').append(c);
+    const o = el('option', '', s.title); $('#serviceSelect').append(o);
+  });
+  $('#serviceSelect').append(el('option', '', 'Something else'));
+  S.tools.forEach((t) => $('#tools').append(el('li', '', t)));
+
+  /* ---------- about ---------- */
+  S.experience.forEach((j) => {
+    const job = el('div', 'job reveal');
+    if (j.period) job.append(el('span', 'period', j.period));
+    job.append(el('h3', '', j.role), el('span', 'org', j.org));
+    const ul = el('ul'); j.points.forEach((p) => ul.append(el('li', '', p)));
+    job.append(ul);
+    $('#experience').append(job);
+  });
+  $('#eduDegree').textContent = S.education.degree;
+  $('#eduSchool').textContent = `${S.education.school} · ${S.education.period}`;
+  S.research.forEach((r) => $('#research').append(el('li', '', r)));
+  $('#languages').textContent = S.languages.join(' · ');
+
+  /* ---------- contact ---------- */
+  const em = $('#emailLink'); em.href = `mailto:${S.contact.email}`; em.textContent = S.contact.email;
+  const tg = $('#telegramBtn');
+  if (tg) { if (S.contact.telegram) tg.href = S.contact.telegram; else tg.remove(); }
+  const icons = {
+    linkedin: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z',
+    instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1-4 .2-5.6 1.8-5.8 5.8C2 9 2 9.3 2 12s0 3 .1 4.1c.2 4 1.8 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c4-.2 5.6-1.8 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-4-1.8-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.8.1 3.9 1.3 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.2 2.8-1.3 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.8-.1-3.9-1.3-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4.1 5.2 5.2 4 8 3.9c1-.1 1.3-.1 4-.1z',
+    facebook: 'M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7l.3-3z',
+    telegram: 'M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4z'
+  };
+  ['linkedin', 'instagram', 'facebook', 'telegram'].forEach((k) => {
+    if (!S.contact[k]) return;
+    const a = el('a'); a.href = S.contact[k]; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', k);
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+    $('#socials').append(a);
+  });
+  $('#brief').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const msg = `Hi ${S.name.split(' ')[0]}! I'm ${f.get('name')}.\nI need: ${f.get('service')}\n${f.get('msg') || ''}`.trim();
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+
+  /* ---------- viewer (video / image popup) ---------- */
+  const viewer = $('#viewer'), body = $('#viewerBody'), info = $('#viewerInfo');
+  let lastFocus = null;
+  function openViewer(node, title, sub, tools) {
+    lastFocus = document.activeElement;
+    body.replaceChildren(node);
+    info.replaceChildren(el('b', '', title));
+    if (sub) info.append(el('p', '', sub));
+    if (tools && tools.length) { const tl = el('div', 'tl'); tools.forEach((t) => tl.append(el('span', '', t))); info.append(tl); }
+    viewer.hidden = false; document.body.style.overflow = 'hidden';
+    $('#viewerClose').focus();
+  }
+  function closeViewer() {
+    viewer.hidden = true; body.replaceChildren(); document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  function openVideo(v) {
+    const wrap = el('div', v.vertical ? 'frame9' : 'frame16');
+    if (v.file) {
+      const vid = el('video'); vid.src = v.file; vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.poster = v.thumb;
+      wrap.append(vid);
+      if (v.before) {
+        // switch between the final edit and the before/after comparison
+        const sw = el('div', 'ba-switch'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Choose version');
+        [['Final edit', v.file], ['Before / After', v.before]].forEach(([label, src], i) => {
+          const b = el('button', i === 0 ? 'on' : '', label); b.setAttribute('aria-pressed', i === 0);
+          b.addEventListener('click', () => {
+            if (vid.getAttribute('src') === src) return;
+            vid.src = src; vid.play().catch(() => {});
+            sw.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+          });
+          sw.append(b);
+        });
+        openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools);
+        info.prepend(sw);
+        return;
+      }
+    } else {
+      const f = el('iframe');
+      f.src = v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}?autoplay=1&rel=0` : `https://drive.google.com/file/d/${v.drive}/preview`;
+      f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = v.title;
+      wrap.append(f);
+    }
+    openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools);
+  }
+  function openImage(d) {
+    const img = el('img'); img.src = d.image; img.alt = d.title;
+    openViewer(img, d.title, `${d.kind} · ${d.client}`);
+  }
+  $('#viewerClose').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
+
+  /* ---------- theme toggle ---------- */
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+
+  /* ---------- nav: mobile menu + border on scroll ---------- */
+  const nav = $('.nav'), menuBtn = $('#menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', false); }));
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  document.querySelectorAll('.sec-head, .channel-copy, .contact-card, .tools, .facts').forEach((n) => n.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((n) => io.observe(n));
+})();
