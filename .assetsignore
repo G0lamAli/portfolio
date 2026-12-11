@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.claude
+EDIT-GUIDE.md
+worker.js
+wrangler.jsonc
+node_modules
+assets/photo/golam-cutout.png
+assets/photo/golam-dark.jpg
+assets/designs/mobixca-packaging-fixed

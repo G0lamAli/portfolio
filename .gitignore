@@ -6,3 +6,5 @@ assets/designs/mobixca-packaging-fixed/
 Thumbs.db
 desktop.ini
 .DS_Store
+.wrangler/
+node_modules/
