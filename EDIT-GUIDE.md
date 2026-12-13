@@ -131,3 +131,7 @@ Dark mode: visitors click the 🌙 / ☀️ button. The site also follows their 
 The picture people see when you share your link is `assets/share-card.jpg` (1200 × 630).
 If your website address changes (for example a new domain), update the 3 addresses
 at the top of `index.html` (`canonical`, `og:url`, `og:image`) — or just ask Claude.
+
+### Update your CV
+The CV is `assets/Golam-Ali-CV.pdf`. Its source is `cv-source/cv.html` (not shown on the website).
+Edit the text there (or ask Claude), then ask Claude to export the PDF again.
