@@ -48,6 +48,7 @@ window.SITE = {
        file:    "assets/videos/name.mp4"        (video saved in the website folder)
        drive:   "GOOGLE_DRIVE_FILE_ID"          (file shared as "Anyone with the link")
        youtube: "YOUTUBE_VIDEO_ID"              (e.g. the part after watch?v=)
+       hls:     "assets/videos/name/index.m3u8" (long videos split into pieces — ask Claude)
      vertical: true  for 9:16 reels
      before:  "assets/videos/name-ba.mp4"  (optional) adds a "Before / After" button                                      */
   showFirst: 6,
@@ -60,9 +61,9 @@ window.SITE = {
       niche: "Brand Film",
       client: "EVX Bangladesh",
       length: "2:57",
-      quality: "4K · 60fps",
+      quality: "Made in 4K · 60fps",
       thumb: "assets/thumbs/evx-documentary.jpg",
-      drive: "1G0sc776-RCz3PzVs1ifwrL8EAKy7nBu2",
+      hls: "assets/videos/evx-documentary/index.m3u8",
       description: "A full brand film for an electric-bike company: from Dhaka's traffic and pollution to an electric future — vans, charging stations, boats, the app and the launch.",
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
     },
@@ -250,9 +251,9 @@ window.SITE = {
       niche: "App Promo",
       client: "EVX Bangladesh",
       length: "0:25",
-      quality: "4K · 60fps",
+      quality: "Made in 4K · 60fps",
       thumb: "assets/thumbs/evx-app.jpg",
-      drive: "1sqqQA_GNRfldqXZ8x54LvRTWVDE0E2s3",
+      file: "assets/videos/evx-mobile-app.mp4",
       description: "Feature video for the EVX smart mobile platform — booking, tracking and fares.",
       tools: ["Google Flow", "Veo 3", "Premiere Pro"]
     },

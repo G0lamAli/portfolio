@@ -164,13 +164,26 @@
     viewer.hidden = false; document.body.style.overflow = 'hidden';
     $('#viewerClose').focus();
   }
+  let activeHls = null;
   function closeViewer() {
+    if (activeHls) { activeHls.destroy(); activeHls = null; }
     viewer.hidden = true; body.replaceChildren(); document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
   function openVideo(v) {
     const wrap = el('div', v.vertical ? 'frame9' : 'frame16');
-    if (v.file) {
+    if (v.hls) {
+      // long video split into small pieces (HLS). Safari/iPhone play it natively,
+      // other browsers load the small hls.js player first.
+      const vid = el('video'); vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.poster = v.thumb;
+      wrap.append(vid);
+      if (vid.canPlayType('application/vnd.apple.mpegurl')) vid.src = v.hls;
+      else {
+        const start = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(v.hls); h.attachMedia(vid); activeHls = h; } };
+        if (window.Hls) start();
+        else { const s = el('script'); s.src = 'js/hls.light.min.js'; s.onload = start; document.head.append(s); }
+      }
+    } else if (v.file) {
       const vid = el('video'); vid.src = v.file; vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.poster = v.thumb;
       wrap.append(vid);
       if (v.before) {
