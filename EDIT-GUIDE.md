@@ -126,3 +126,8 @@ email: "golam.alii@outlook.com",
 | `index.html`, `css/`, `js/` | The design and code. You don't need to touch these. |
 
 Dark mode: visitors click the 🌙 / ☀️ button. The site also follows their phone's setting automatically.
+
+### Link preview (LinkedIn / WhatsApp / Facebook)
+The picture people see when you share your link is `assets/share-card.jpg` (1200 × 630).
+If your website address changes (for example a new domain), update the 3 addresses
+at the top of `index.html` (`canonical`, `og:url`, `og:image`) — or just ask Claude.
