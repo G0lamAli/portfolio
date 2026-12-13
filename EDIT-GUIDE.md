@@ -51,7 +51,7 @@ A square photo (at least 800 × 800) looks best.
   title: "My New Reel",
   niche: "Short-form",         // small label on the card
   category: "Reels",           // filter button. More than one: ["Podcast", "Reels"]
-  client: "Client name",       // or "Practice edit" / "Concept project"
+  client: "Client name",       // or "Spec Edit" (unpaid showcase) / "Motion Study"
   vertical: true,              // only for 9:16 reels
   length: "0:30",
   thumb: "assets/thumbs/my-new-reel.jpg",
