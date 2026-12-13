@@ -321,13 +321,13 @@ window.SITE = {
     {
       role: "Founder",
       org: "Topaz — Mobile Phone & Tech Accessories",
-      period: "",                         // e.g. "2024 – Present"
+      period: "Oct 2026 – Present",
       points: ["Run my own retail business in Chattogram", "Design the shop's banners, posts and promotions"]
     },
     {
       role: "Designer & Digital Marketing",
       org: "Mobixca",
-      period: "",                         // e.g. "2025"
+      period: "Mar 2026 – May 2026",
       points: ["Designed a 6-product packaging series", "Handled social media", "Shopify website SEO and product descriptions"]
     },
     {
