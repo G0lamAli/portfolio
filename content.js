@@ -70,6 +70,17 @@ window.SITE = {
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
     },
     {
+      title: "What Went Wrong",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:45",
+      thumb: "assets/thumbs/pod-what-went-wrong.jpg",
+      preview: "assets/previews/pod-what-went-wrong.mp4",
+      file: "assets/videos/pod-what-went-wrong.mp4",
+      before: "assets/videos/pod-what-went-wrong-ba.mp4",
+      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
+    },
+    {
       title: "The Importance of Sound Design",
       client: "Spec Edit",
       vertical: true,
@@ -175,17 +186,6 @@ window.SITE = {
       preview: "assets/previews/pod-editor-perks.mp4",
       file: "assets/videos/pod-editor-perks.mp4",
       before: "assets/videos/pod-editor-perks-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "What Went Wrong",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:45",
-      thumb: "assets/thumbs/pod-what-went-wrong.jpg",
-      preview: "assets/previews/pod-what-went-wrong.mp4",
-      file: "assets/videos/pod-what-went-wrong.mp4",
-      before: "assets/videos/pod-what-went-wrong-ba.mp4",
       description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
     },
     {
