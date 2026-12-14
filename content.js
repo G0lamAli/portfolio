@@ -40,7 +40,7 @@ window.SITE = {
      When your showreel is ready, put the file in assets/videos/ and write its
      path here, e.g. "assets/videos/showreel.mp4". A "Watch showreel" button
      then appears at the top of the site. Leave "" to hide it.            */
-  showreel: "",
+  showreel: "assets/videos/showreel.mp4",
 
   /* ---------- VIDEO WORK ----------
      The page sorts videos automatically:
