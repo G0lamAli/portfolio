@@ -49,12 +49,11 @@ A square photo (at least 800 × 800) looks best.
 ```js
 {
   title: "My New Reel",
-  niche: "Short-form",         // small label on the card
-  category: "Reels",           // filter button. More than one: ["Podcast", "Reels"]
   client: "Client name",       // or "Spec Edit" (unpaid showcase) / "Motion Study"
   vertical: true,              // only for 9:16 reels
   length: "0:30",
   thumb: "assets/thumbs/my-new-reel.jpg",
+  preview: "assets/previews/my-new-reel.mp4",   // 3-sec hover clip (ask Claude to make it)
   file: "assets/videos/my-new-reel.mp4",
   description: "One line about the video.",
   tools: ["Premiere Pro"]
@@ -74,19 +73,24 @@ Put the before/after video in `assets/videos/` and add one line to that video's 
 ```js
   before: "assets/videos/my-new-reel-ba.mp4",
 ```
-The popup then shows **Final edit | Before / After** buttons, and the card gets a small tag.
+The popup then shows **Final edit | Before / After** buttons.
 
-### Choose which videos show first
-In the **All** tab only the **first 6** videos in the list show. The rest appear when
-someone clicks **See all videos**. The other tabs (Reels, Podcast, SaaS & Motion,
-Documentary, AI Video) always show every video of that category.
+### Choose where a video shows
+The page sorts videos by itself, in the order of the list in `content.js`:
+- The **first wide video** is the big **Featured** one (now: EVX Brand Documentary).
+- The **next 2 wide videos** sit next to it.
+- **Vertical reels** (`vertical: true`) go in the **Short-form** row (scroll with the arrows).
+- Any **other wide videos** are under the "+ more brand videos" button.
 
-### Add a new category (filter button)
-Just write a new name in a video's `category`, e.g. `category: "Wedding"`.
-The button appears **automatically**. To choose where it sits, add the name
-to the `categories: [ ... ]` list in `content.js` (left to right order). To change what shows first, move a block up or down.
-To show more or fewer, change `showFirst: 6` in `content.js`.
-Tip: keep the first 6 from **different niches** (brand film, podcast, motion, ad...).
+To change what shows first, move a block up or down.
+Keep it strong: a portfolio is judged by its weakest video. Removed videos are kept in `D:\Portfolio-archive`.
+
+### Add your showreel
+Put the file in `assets/videos/` and write its path in `content.js`:
+```js
+showreel: "assets/videos/showreel.mp4",
+```
+A **Watch showreel** button appears at the top of the site.
 
 ### Add a design
 Put the image in `assets/designs/` and add a line inside `designs: [ ... ]`:

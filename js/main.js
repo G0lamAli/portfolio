@@ -25,63 +25,78 @@
   S.brands.forEach((b) => $('#brands').append(el('li', '', b)));
 
   /* ---------- videos ---------- */
-  const grid = $('#videoGrid');
-  const showFirst = S.showFirst || 6;
-  S.videos.forEach((v, i) => {
-    const card = el('button', 'vcard reveal' + (v.vertical ? ' vertical' : ''));
+  // hover preview: a short silent clip plays while the mouse is on a card (desktop only)
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function addPreview(card, th, src) {
+    if (!canHover || !src) return;
+    let vid = null;
+    card.addEventListener('mouseenter', () => {
+      if (!vid) {
+        vid = el('video', 'prev'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
+        vid.setAttribute('aria-hidden', 'true'); vid.src = src;
+        vid.addEventListener('playing', () => th.classList.add('previewing'));
+        th.insertBefore(vid, th.querySelector('.shade'));
+      }
+      vid.currentTime = 0; vid.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => { if (vid) { vid.pause(); th.classList.remove('previewing'); } });
+  }
+  function videoCard(v, kind, eager) {
+    const card = el('button', `vcard ${kind} reveal`);
+    card.type = 'button';
     card.setAttribute('aria-label', `Play ${v.title}`);
     const th = el('div', 'vthumb');
-    if (v.vertical) { const b = el('img', 'blur'); b.src = v.thumb; b.alt = ''; b.loading = 'lazy'; th.append(b); }
-    const img = el('img', 'main'); img.src = v.thumb; img.alt = ''; img.loading = i < 3 ? 'eager' : 'lazy';
-    th.append(img, el('span', 'play'));
-    if (v.niche) th.append(el('span', 'badge', v.niche));
+    const img = el('img', 'main'); img.src = v.thumb; img.alt = ''; img.loading = eager ? 'eager' : 'lazy';
+    th.append(img, el('span', 'shade'), el('span', 'play'));
     if (v.length) th.append(el('span', 'len', v.length));
-    if (v.before) th.append(el('span', 'ba-tag', 'Before / After'));
-    const meta = el('div', 'vmeta');
-    meta.append(el('h3', '', v.title), el('p', '', v.client || ''));
-    card.append(th, meta);
+    const cap = el('div', 'vcap');
+    if (kind === 'featured') cap.append(el('span', 'tag', 'Featured'));
+    cap.append(el('h3', '', v.title), el('p', '', v.client || ''));
+    th.append(cap);
+    card.append(th);
+    addPreview(card, th, v.preview);
     card.addEventListener('click', () => openVideo(v));
-    grid.append(card);
-  });
-
-  // filters + "See all videos"
-  // "All" shows only the first few (mixed niches); a category shows all of its videos.
-  const more = $('#moreVideos');
-  const cards = [...grid.children];
-  const catsOf = (v) => [].concat(v.category || []);
-  // buttons: the order in S.categories first, then any new category found on a video
-  const used = new Set(S.videos.flatMap(catsOf));
-  const catList = [...(S.categories || []).filter((c) => used.has(c)), ...[...used].filter((c) => !(S.categories || []).includes(c))];
-  const filters = $('#filters');
-  if (filters) ['all', ...catList].forEach((c) => {
-    const b = el('button', c === 'all' ? 'on' : '', c === 'all' ? 'All' : c);
-    b.dataset.f = c; b.setAttribute('aria-pressed', c === 'all');
-    filters.append(b);
-  });
-  let filter = 'all', expanded = false;
-  const applyFilter = () => {
-    cards.forEach((c, i) => {
-      const show = filter === 'all' ? (expanded || i < showFirst) : catsOf(S.videos[i]).includes(filter);
-      c.hidden = !show;
-      if (show) c.classList.add('in');
+    return card;
+  }
+  const wide = S.videos.filter((v) => !v.vertical), tall = S.videos.filter((v) => v.vertical);
+  wide.slice(0, 3).forEach((v, i) => $('#bento').append(videoCard(v, i === 0 ? 'featured' : 'wide', true)));
+  tall.forEach((v) => $('#reelRow').append(videoCard(v, 'tall')));
+  wide.slice(3).forEach((v) => $('#wideRow').append(videoCard(v, 'wide')));
+  const moreWide = $('#moreWide'), extra = wide.length - 3;
+  if (extra > 0) {
+    moreWide.textContent = `+ ${extra} more brand ${extra === 1 ? 'video' : 'videos'}`;
+    moreWide.addEventListener('click', () => {
+      $('#wideRow').hidden = false; moreWide.parentElement.remove();
+      $('#wideRow').querySelectorAll('.vcard').forEach((c) => c.classList.add('in'));
     });
-    if (more) more.hidden = !(filter === 'all' && !expanded && S.videos.length > showFirst);
+  } else moreWide.parentElement.remove();
+
+  // reel row arrows
+  const row = $('#reelRow');
+  const step = () => row.clientWidth * 0.8;
+  $('#reelPrev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#reelNext').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+  const arrows = () => {
+    $('#reelPrev').disabled = row.scrollLeft < 4;
+    $('#reelNext').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
   };
-  if (more) more.addEventListener('click', () => { expanded = true; applyFilter(); });
-  if (filters) filters.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    filters.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    filter = b.dataset.f; applyFilter();
-  });
-  applyFilter();
+  row.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows); arrows();
+
+  // showreel button (only when content.js has a showreel)
+  if (S.showreel) {
+    $('#reelBtn').hidden = false;
+    $('#workBtn').classList.replace('solid', 'outline');
+    $('#reelBtn').addEventListener('click', () => openVideo({ title: 'Showreel', client: S.name, file: S.showreel }));
+  }
 
   /* ---------- designs ---------- */
   S.designs.forEach((d) => {
     const card = el('button', 'dcard reveal' + (d.wide ? ' wide' : ''));
+    card.type = 'button';
     card.setAttribute('aria-label', `View ${d.title}`);
-    const box = el('div', 'dimg'); const img = el('img'); img.src = d.image; img.alt = d.title; img.loading = 'lazy';
-    box.append(img);
-    card.append(box, el('h3', '', d.title), el('p', '', `${d.kind} · ${d.client}`));
+    const img = el('img'); img.src = d.image; img.alt = d.title; img.loading = 'lazy';
+    const cap = el('span', 'dcap'); cap.append(el('b', '', d.title), el('small', '', `${d.kind} · ${d.client}`));
+    card.append(img, cap);
     card.addEventListener('click', () => openImage(d));
     $('#designGrid').append(card);
   });
@@ -93,26 +108,31 @@
   $('#channelIg').href = C.instagram;
   $('#channelFb').href = C.facebook;
   C.videos.forEach((v) => {
-    const card = el('button', 'vcard reveal');
+    const card = el('button', 'vcard mini reveal');
+    card.type = 'button';
     card.setAttribute('aria-label', `Play ${v.title}`);
     const th = el('div', 'vthumb');
     const img = el('img', 'main'); img.src = v.thumb; img.alt = ''; img.loading = 'lazy';
-    th.append(img, el('span', 'play'), el('span', 'badge', v.platform));
-    if (v.length) th.append(el('span', 'len', v.length));
-    const meta = el('div', 'vmeta'); meta.append(el('h3', '', v.title));
-    card.append(th, meta);
+    th.append(img, el('span', 'shade'), el('span', 'play'));
+    const cap = el('div', 'vcap'); cap.append(el('h3', '', v.title)); th.append(cap);
+    card.append(th);
     card.addEventListener('click', () => openVideo({ ...v, client: `${C.name} · ${v.platform}` }));
     $('#reels').append(card);
   });
 
-  /* ---------- services & tools ---------- */
-  S.services.forEach((s) => {
+  /* ---------- services, process & tools ---------- */
+  S.services.forEach((s, i) => {
     const c = el('article', 'svc reveal');
-    c.append(el('span', 'grp', s.group), el('h3', '', s.title), el('p', '', s.text));
+    c.append(el('span', 'num', String(i + 1).padStart(2, '0')), el('h3', '', s.title), el('p', '', s.text));
     $('#services-list').append(c);
-    const o = el('option', '', s.title); $('#serviceSelect').append(o);
+    $('#serviceSelect').append(el('option', '', s.title));
   });
-  $('#serviceSelect').append(el('option', '', 'Something else'));
+  ['Design work', 'Something else'].forEach((t) => $('#serviceSelect').append(el('option', '', t)));
+  (S.process || []).forEach((p) => {
+    const li = el('li', 'reveal'); li.append(el('b', '', p.title), el('p', '', p.text));
+    $('#process').append(li);
+  });
+  if (!(S.process || []).length) $('.process').remove();
   S.tools.forEach((t) => $('#tools').append(el('li', '', t)));
 
   /* ---------- about ---------- */
@@ -149,7 +169,10 @@
     e.preventDefault();
     const f = new FormData(e.target);
     const msg = `Hi ${S.name.split(' ')[0]}! I'm ${f.get('name')}.\nI need: ${f.get('service')}\n${f.get('msg') || ''}`.trim();
-    window.open(waLink(msg), '_blank', 'noopener');
+    if (e.submitter && e.submitter.value === 'email') {
+      const subject = `Project inquiry: ${f.get('service')}`;
+      location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+    } else window.open(waLink(msg), '_blank', 'noopener');
   });
 
   /* ---------- viewer (video / image popup) ---------- */
@@ -236,7 +259,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- reveal on scroll ---------- */
-  document.querySelectorAll('.sec-head, .channel-copy, .contact-card, .tools, .facts').forEach((n) => n.classList.add('reveal'));
+  document.querySelectorAll('.sec-head, .row-head, .channel-card, .contact-card, .tools, .facts').forEach((n) => n.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
