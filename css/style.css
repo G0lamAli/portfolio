@@ -216,7 +216,8 @@ h1 span { color: var(--accent); }
 .process li p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .svc h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; }
 .svc p { color: var(--muted); font-size: 15px; }
-.tools { margin-top: 40px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.tools { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.tool-group { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 16px; }
 .tools .eyebrow { margin: 0; }
 .tools ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools li { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
@@ -337,6 +338,8 @@ h1 span { color: var(--accent); }
   .section { padding-top: 72px; }
   .services { grid-template-columns: 1fr; }
   .send-row { grid-template-columns: 1fr; }
+  .tool-group { grid-template-columns: 1fr; gap: 8px; }
+  .tools { gap: 22px; }
   .contact-card { padding: 30px 22px; border-radius: 24px; }
   .footer { flex-direction: column; gap: 8px; }
 }

@@ -133,7 +133,12 @@
     $('#process').append(li);
   });
   if (!(S.process || []).length) $('.process').remove();
-  S.tools.forEach((t) => $('#tools').append(el('li', '', t)));
+  S.tools.forEach((g) => {
+    const row = el('div', 'tool-group'), ul = el('ul');
+    g.items.forEach((t) => ul.append(el('li', '', t)));
+    row.append(el('span', 'eyebrow', g.group), ul);
+    $('#tools').append(row);
+  });
 
   /* ---------- about ---------- */
   S.experience.forEach((j) => {

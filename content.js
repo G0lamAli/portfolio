@@ -271,7 +271,11 @@ window.SITE = {
   ],
   pricingNote: "Every project is different — message me for a free quote.",
 
-  tools: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator", "Canva", "Google Flow", "Veo 3", "ElevenLabs", "Claude", "Antigravity"],
+  // Tools, in labelled groups. Add a new group by copying one line.
+  tools: [
+    { group: "Editing & Design", items: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator", "Canva"] },
+    { group: "AI Video Workflow", items: ["Google Flow", "Veo 3", "ElevenLabs", "Claude", "Antigravity"] }
+  ],
 
   /* ---------- EXPERIENCE ---------- */
   experience: [
