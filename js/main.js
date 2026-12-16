@@ -133,6 +133,34 @@
     $('#process').append(li);
   });
   if (!(S.process || []).length) $('.process').remove();
+  // Timeline: a playhead sweeps the edit once when it scrolls into view; the step under it lights up
+  const tl = $('#timeline');
+  if (tl) {
+    const head = $('#tlHead'), tc = $('#tlTc'), steps = [...document.querySelectorAll('#process li')];
+    const FPS = 25, LEN = 45 * FPS, p2 = (n) => String(n).padStart(2, '0');
+    const show = (t) => {
+      head.style.left = (t * 100) + '%';
+      const f = Math.round(t * LEN);
+      tc.textContent = '00:' + p2(Math.floor(f / FPS / 60)) + ':' + p2(Math.floor(f / FPS) % 60) + ':' + p2(f % FPS);
+      const k = Math.min(steps.length - 1, Math.floor(t * 3));
+      steps.forEach((s, i) => s.classList.toggle('on', i === k));
+    };
+    let raf = 0;
+    const play = (from, to, ms) => {
+      cancelAnimationFrame(raf);
+      const t0 = performance.now(), ease = (x) => 1 - Math.pow(1 - x, 2);
+      const step = (now) => { const x = Math.min(1, (now - t0) / ms); show(from + (to - from) * ease(x)); if (x < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    };
+    let cur = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    show(0);
+    new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      if (still) { show(1); cur = 1; } else { play(0, 1, 6500); cur = 1; }
+    }, { threshold: 0.5 }).observe(tl);
+    steps.forEach((s, i) => s.addEventListener('mouseenter', () => { const to = (i + 0.5) / 3; if (still) show(to); else play(cur, to, 600); cur = to; }));
+  }
   S.tools.forEach((g) => {
     const row = el('div', 'tool-group'), ul = el('ul');
     g.items.forEach((t) => ul.append(el('li', '', t)));
