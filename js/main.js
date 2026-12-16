@@ -151,7 +151,12 @@
   });
   $('#eduDegree').textContent = S.education.degree;
   $('#eduSchool').textContent = `${S.education.school} · ${S.education.period}`;
-  S.research.forEach((r) => $('#research').append(el('li', '', r)));
+  S.research.forEach((r) => {
+    const li = el('li');
+    if (typeof r === 'string') li.textContent = r;
+    else { const a = el('a', '', r.title + ' ↗'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; li.append(a); }
+    $('#research').append(li);
+  });
   $('#languages').textContent = S.languages.join(' · ');
 
   /* ---------- contact ---------- */

@@ -305,10 +305,11 @@ window.SITE = {
     period: "2022 – 2025"
   },
 
+  // Published papers (link = the IEEE Xplore page)
   research: [
-    "Explainable Deep Learning for Multi-Crop Leaf Disease Classification — IEEE QPAIN 2026",
-    "Federated & Explainable ML for Intrusion Detection in IIoT — ICECTE 2026",
-    "Deep Spatio-Sequential Feature Fusion for Malware Family Classification — PECCII 2026"
+    { title: "Explainable Deep Learning for Multi-Crop Leaf Disease Classification — IEEE QPAIN 2026", link: "https://ieeexplore.ieee.org/document/11545728" },
+    { title: "Federated & Explainable ML for Intrusion Detection in IIoT — ICECTE 2026", link: "https://ieeexplore.ieee.org/document/11429379" },
+    { title: "Deep Spatio-Sequential Feature Fusion for Malware Family Classification — PECCII 2026", link: "https://ieeexplore.ieee.org/document/11661954" }
   ],
 
   languages: ["Bangla", "English", "Hindi"]
