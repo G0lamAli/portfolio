@@ -90,7 +90,7 @@
   if (S.showreel) {
     $('#reelBtn').hidden = false;
     $('#workBtn').classList.replace('solid', 'outline');
-    $('#reelBtn').addEventListener('click', () => openVideo({ title: 'Showreel 2026', client: S.name, file: S.showreel, thumb: 'assets/thumbs/showreel.jpg', description: 'Highlights from brand films, ads, motion work and short-form edits.' }));
+    $('#reelBtn').addEventListener('click', () => openVideo({ title: 'Showreel 2026', client: S.name, file: S.showreel, thumb: 'assets/thumbs/showreel.jpg?v=2', description: 'Highlights from brand films, ads, motion work and short-form edits.' }));
   }
 
   /* ---------- designs ---------- */
