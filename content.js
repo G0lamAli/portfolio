@@ -47,6 +47,7 @@ window.SITE = {
        - the FIRST wide video is the big featured one
        - the next 2 wide videos sit next to it
        - vertical reels (vertical: true) go in the "Short-form" row
+       - animations (vertical: true, motion: true) go in the "Motion Graphics" row
        - other wide videos go in the row under it
      Change the order here to change what shows first.
      Play source — use ONE of these:
@@ -68,6 +69,17 @@ window.SITE = {
       hls: "assets/videos/evx-documentary/index.m3u8",
       description: "A full brand film for an electric-bike company: from Dhaka's traffic and pollution to an electric future — vans, charging stations, boats, the app and the launch.",
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
+    },
+    {
+      title: "Umrah 2027 Packages — Promo",
+      client: "Rafraf Hajj Kafela",
+      vertical: true,
+      motion: true,
+      length: "1:16",
+      thumb: "assets/thumbs/rafraf-umrah-2027.jpg",
+      preview: "assets/previews/rafraf-umrah-2027.mp4",
+      file: "assets/videos/rafraf-umrah-2027.mp4",
+      description: "Bangla motion-graphics promo for a Hajj & Umrah travel agency — package cards, boarding-pass group dates, an animated checklist and a WhatsApp call to action. Fully animated, no footage."
     },
     {
       title: "The 3-Second Rule",
@@ -203,6 +215,7 @@ window.SITE = {
       title: "No Magic Pill",
       client: "Motion Study",
       vertical: true,
+      motion: true,
       length: "0:10",
       thumb: "assets/thumbs/no-magic-pill.jpg?v=2",
       preview: "assets/previews/no-magic-pill.mp4",
