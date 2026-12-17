@@ -220,11 +220,12 @@
   /* ---------- viewer (video / image popup) ---------- */
   const viewer = $('#viewer'), body = $('#viewerBody'), info = $('#viewerInfo');
   let lastFocus = null;
-  function openViewer(node, title, sub, tools) {
+  function openViewer(node, title, sub, tools, link) {
     lastFocus = document.activeElement;
     body.replaceChildren(node);
     info.replaceChildren(el('b', '', title));
     if (sub) info.append(el('p', '', sub));
+    if (link) { const a = el('a', 'viewer-link', link.label + ' ↗'); a.href = link.url; a.target = '_blank'; a.rel = 'noopener'; info.append(a); }
     if (tools && tools.length) { const tl = el('div', 'tl'); tools.forEach((t) => tl.append(el('span', '', t))); info.append(tl); }
     viewer.hidden = false; document.body.style.overflow = 'hidden';
     $('#viewerClose').focus();
@@ -263,7 +264,7 @@
           });
           sw.append(b);
         });
-        openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools);
+        openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: 'Visit ' + v.client });
         info.prepend(sw);
         return;
       }
@@ -273,7 +274,7 @@
       f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = v.title;
       wrap.append(f);
     }
-    openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools);
+    openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: 'Visit ' + v.client });
   }
   function openImage(d) {
     const img = el('img'); img.src = d.image; img.alt = d.title;

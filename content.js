@@ -73,6 +73,7 @@ window.SITE = {
     {
       title: "Umrah 2027 Packages — Promo",
       client: "Rafraf Hajj Kafela",
+      clientLink: "https://www.facebook.com/rafrafhajjkafela",
       vertical: true,
       motion: true,
       length: "1:16",
