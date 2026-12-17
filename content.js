@@ -81,17 +81,6 @@ window.SITE = {
       description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
     },
     {
-      title: "The Importance of Sound Design",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:31",
-      thumb: "assets/thumbs/pod-sound-design.jpg",
-      preview: "assets/previews/pod-sound-design.mp4",
-      file: "assets/videos/pod-sound-design.mp4",
-      before: "assets/videos/pod-sound-design-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
       title: "Topaz — Website Launch",
       client: "Topaz (my business)",
       length: "1:15",
@@ -121,72 +110,6 @@ window.SITE = {
       file: "assets/videos/no-magic-pill.mp4",
       description: "Bold kinetic typography for a short motivational reel.",
       tools: ["After Effects"]
-    },
-    {
-      title: "Edit Faster — Editor Tips",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:24",
-      thumb: "assets/thumbs/pod-edit-faster.jpg?v=2",
-      preview: "assets/previews/pod-edit-faster.mp4",
-      file: "assets/videos/pod-edit-faster.mp4",
-      before: "assets/videos/pod-edit-faster-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "One Video, Five Months",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:17",
-      thumb: "assets/thumbs/pod-one-video-five-months.jpg",
-      preview: "assets/previews/pod-one-video-five-months.mp4",
-      file: "assets/videos/pod-one-video-five-months.mp4",
-      before: "assets/videos/pod-one-video-five-months-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "Control the Viewer's Emotions",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:19",
-      thumb: "assets/thumbs/pod-viewer-emotions.jpg",
-      preview: "assets/previews/pod-viewer-emotions.mp4",
-      file: "assets/videos/pod-viewer-emotions.mp4",
-      before: "assets/videos/pod-viewer-emotions-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "The Offer Litmus Test",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:27",
-      thumb: "assets/thumbs/pod-offer-litmus-test.jpg",
-      preview: "assets/previews/pod-offer-litmus-test.mp4",
-      file: "assets/videos/pod-offer-litmus-test.mp4",
-      before: "assets/videos/pod-offer-litmus-test-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "Silver vs Real Money",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:43",
-      thumb: "assets/thumbs/pod-silver-real-money.jpg",
-      preview: "assets/previews/pod-silver-real-money.mp4",
-      file: "assets/videos/pod-silver-real-money.mp4",
-      before: "assets/videos/pod-silver-real-money-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
-    },
-    {
-      title: "Perks of a Great Editing Team",
-      client: "Spec Edit",
-      vertical: true,
-      length: "0:49",
-      thumb: "assets/thumbs/pod-editor-perks.jpg",
-      preview: "assets/previews/pod-editor-perks.mp4",
-      file: "assets/videos/pod-editor-perks.mp4",
-      before: "assets/videos/pod-editor-perks-ba.mp4",
-      description: "Podcast clip turned into a vertical reel — captions with highlights, animated full-screen scenes and clean pacing. Footage belongs to its owners."
     },
     {
       title: "EVX — Launch Teaser",

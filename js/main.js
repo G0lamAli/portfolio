@@ -79,8 +79,9 @@
   const arrows = () => {
     $('#reelPrev').disabled = row.scrollLeft < 4;
     $('#reelNext').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+    document.querySelector('.row-head .arrows').hidden = row.scrollWidth <= row.clientWidth + 4;
   };
-  row.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows); arrows();
+  row.addEventListener('scroll', arrows, { passive: true }); new ResizeObserver(arrows).observe(row); arrows();
 
   // showreel button (only when content.js has a showreel)
   if (S.showreel) {
