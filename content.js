@@ -70,6 +70,105 @@ window.SITE = {
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
     },
     {
+      title: "The 3-Second Rule",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:39",
+      thumb: "assets/thumbs/reel-3-second-rule.jpg",
+      preview: "assets/previews/reel-3-second-rule.mp4",
+      file: "assets/videos/reel-3-second-rule.mp4",
+      before: "assets/videos/reel-3-second-rule-ba.mp4",
+      description: "Cognitive-load explainer — lime kinetic captions, full-screen 3D scenes and a punchy hook. Footage belongs to its owners."
+    },
+    {
+      title: "Stop Wasting Money in Dubai",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:41",
+      thumb: "assets/thumbs/reel-dubai-money.jpg",
+      preview: "assets/previews/reel-dubai-money.mp4",
+      file: "assets/videos/reel-dubai-money.mp4",
+      before: "assets/videos/reel-dubai-money-ba.mp4",
+      description: "Lifestyle money-tips reel — wine-red palette, photo-print scenes and price call-outs. Footage belongs to its owners."
+    },
+    {
+      title: "Discipline Beats Motivation",
+      client: "Spec Edit",
+      vertical: true,
+      length: "1:06",
+      thumb: "assets/thumbs/reel-discipline.jpg",
+      preview: "assets/previews/reel-discipline.mp4",
+      file: "assets/videos/reel-discipline.mp4",
+      before: "assets/videos/reel-discipline-ba.mp4",
+      description: "Motivational talking head — bold keyword captions, cinematic B-roll and sound design. Footage belongs to its owners."
+    },
+    {
+      title: "The Fight Against Yourself",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:43",
+      thumb: "assets/thumbs/reel-trading-mind.jpg",
+      preview: "assets/previews/reel-trading-mind.mp4",
+      file: "assets/videos/reel-trading-mind.mp4",
+      before: "assets/videos/reel-trading-mind-ba.mp4",
+      description: "Trading-mindset reel — dark editorial look, serif captions and chart graphics. Footage belongs to its owners."
+    },
+    {
+      title: "Your Product Is Everything",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:33",
+      thumb: "assets/thumbs/reel-product-is-everything.jpg",
+      preview: "assets/previews/reel-product-is-everything.mp4",
+      file: "assets/videos/reel-product-is-everything.mp4",
+      before: "assets/videos/reel-product-is-everything-ba.mp4",
+      description: "Clothing-brand advice — collage scenes on paper texture and highlighted keywords. Footage belongs to its owners."
+    },
+    {
+      title: "3 Ways to Level Up as an Editor",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:21",
+      thumb: "assets/thumbs/reel-editor-tips.jpg",
+      preview: "assets/previews/reel-editor-tips.mp4",
+      file: "assets/videos/reel-editor-tips.mp4",
+      before: "assets/videos/reel-editor-tips-ba.mp4",
+      description: "Editor tips — UI-style cards, keyboard-shortcut graphics and fast pacing. Footage belongs to its owners."
+    },
+    {
+      title: "We're Hiring Editors",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:37",
+      thumb: "assets/thumbs/reel-hiring-editors.jpg",
+      preview: "assets/previews/reel-hiring-editors.mp4",
+      file: "assets/videos/reel-hiring-editors.mp4",
+      before: "assets/videos/reel-hiring-editors-ba.mp4",
+      description: "Agency hiring reel — warm gold palette, numbered points and pill highlights. Footage belongs to its owners."
+    },
+    {
+      title: "Never Do These 3 Things",
+      client: "Spec Edit",
+      vertical: true,
+      length: "0:40",
+      thumb: "assets/thumbs/reel-never-do-this.jpg",
+      preview: "assets/previews/reel-never-do-this.mp4",
+      file: "assets/videos/reel-never-do-this.mp4",
+      before: "assets/videos/reel-never-do-this-ba.mp4",
+      description: "Viral-content tips — teal glow captions and full-screen motion scenes. Footage belongs to its owners."
+    },
+    {
+      title: "Nexus — Hiring Video Editors",
+      client: "Spec Edit",
+      vertical: true,
+      length: "1:11",
+      thumb: "assets/thumbs/reel-nexus-hiring.jpg",
+      preview: "assets/previews/reel-nexus-hiring.mp4",
+      file: "assets/videos/reel-nexus-hiring.mp4",
+      before: "assets/videos/reel-nexus-hiring-ba.mp4",
+      description: "Company hiring video — gold premium look, stat counters and perk cards. Footage belongs to its owners."
+    },
+    {
       title: "What Went Wrong",
       client: "Spec Edit",
       vertical: true,
