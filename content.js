@@ -83,6 +83,16 @@ window.SITE = {
       description: "Bangla motion-graphics promo for a Hajj & Umrah travel agency — package cards, boarding-pass group dates, an animated checklist and a WhatsApp call to action. Fully animated, no footage."
     },
     {
+      title: "Crypto Trading Bot — SaaS Promo",
+      client: "Motion Study",
+      motion: true,
+      length: "0:10",
+      thumb: "assets/thumbs/saas-crypto-bot.jpg",
+      preview: "assets/previews/saas-crypto-bot.mp4",
+      file: "assets/videos/saas-crypto-bot.mp4",
+      description: "SaaS-style product animation — kinetic type, glowing UI pills and a fast, punchy reveal. Fully animated, no footage."
+    },
+    {
       title: "The 3-Second Rule",
       client: "Spec Edit",
       vertical: true,

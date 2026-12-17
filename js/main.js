@@ -58,9 +58,9 @@
     card.addEventListener('click', () => openVideo(v));
     return card;
   }
-  const wide = S.videos.filter((v) => !v.vertical), tall = S.videos.filter((v) => v.vertical && !v.motion);
+  const wide = S.videos.filter((v) => !v.vertical && !v.motion), tall = S.videos.filter((v) => v.vertical && !v.motion);
   const motion = S.videos.filter((v) => v.motion);
-  motion.forEach((v) => $('#motionRow').append(videoCard(v, 'tall')));
+  motion.forEach((v) => $('#motionRow').append(videoCard(v, v.vertical ? 'tall' : 'wide')));
   if (!motion.length) { $('#motionHead').remove(); $('#motionRow').remove(); }
   wide.slice(0, 3).forEach((v, i) => $('#bento').append(videoCard(v, i === 0 ? 'featured' : 'wide', true)));
   tall.forEach((v) => $('#reelRow').append(videoCard(v, 'tall')));
