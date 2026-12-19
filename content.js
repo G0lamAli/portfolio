@@ -71,6 +71,28 @@ window.SITE = {
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
     },
     {
+      title: "Binance Wallet Gacha — Christmas",
+      client: "Creator contest entry",
+      vertical: true,
+      motion: true,
+      length: "0:24",
+      thumb: "assets/thumbs/binance-gacha.jpg",
+      preview: "assets/previews/binance-gacha.mp4",
+      file: "assets/videos/binance-gacha.mp4",
+      description: "3D Christmas animation made for the Binance Wallet Christmas creator contest (#BinanceWalletChristmas) — a snow-globe gacha machine, a graded trading-card reveal and kinetic captions. AI + animation; voice by ElevenLabs. Not an official Binance ad."
+    },
+    {
+      title: "Tokenized Securities — Christmas",
+      client: "Creator contest entry",
+      vertical: true,
+      motion: true,
+      length: "0:32",
+      thumb: "assets/thumbs/binance-tokenized-securities.jpg",
+      preview: "assets/previews/binance-tokenized-securities.mp4",
+      file: "assets/videos/binance-tokenized-securities.mp4",
+      description: "A \"Dear Santa\" story explainer for the Binance Wallet Christmas creator contest — 3D gifts, animated app screens, a trading-hours ring and a glowing Wall Street finale. AI + animation; voice by ElevenLabs. Not an official Binance ad."
+    },
+    {
       title: "Umrah 2027 Packages — Promo",
       client: "Rafraf Hajj Kafela",
       clientLink: "https://www.facebook.com/rafrafhajjkafela",

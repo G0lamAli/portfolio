@@ -74,17 +74,21 @@
     });
   } else moreWide.parentElement.remove();
 
-  // reel row arrows
-  const row = $('#reelRow');
-  const step = () => row.clientWidth * 0.8;
-  $('#reelPrev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
-  $('#reelNext').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
-  const arrows = () => {
-    $('#reelPrev').disabled = row.scrollLeft < 4;
-    $('#reelNext').disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
-    document.querySelector('.row-head .arrows').hidden = row.scrollWidth <= row.clientWidth + 4;
-  };
-  row.addEventListener('scroll', arrows, { passive: true }); new ResizeObserver(arrows).observe(row); arrows();
+  // ← → arrows for each scrolling row (Short-form, Motion Graphics); hidden when everything fits
+  document.querySelectorAll('.row-head .arrows').forEach((box) => {
+    const row = document.getElementById(box.dataset.row);
+    if (!row) return;
+    const [prev, next] = box.querySelectorAll('button');
+    const step = () => row.clientWidth * 0.8;
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      prev.disabled = row.scrollLeft < 4;
+      next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;
+      box.hidden = row.scrollWidth <= row.clientWidth + 4;
+    };
+    row.addEventListener('scroll', update, { passive: true }); new ResizeObserver(update).observe(row); update();
+  });
 
   // showreel button (only when content.js has a showreel)
   if (S.showreel) {
