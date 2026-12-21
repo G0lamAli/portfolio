@@ -72,6 +72,17 @@ window.SITE = {
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
     },
     {
+      title: "How Bangladesh Came to Dress the World — Documentary",
+      client: "Own project · YouTube explainer",
+      longform: true,
+      length: "8:30",
+      thumb: "assets/thumbs/bangladesh-dress-the-world.jpg",
+      preview: "assets/previews/bangladesh-dress-the-world.mp4",
+      hls: "assets/videos/bangladesh-dress-the-world/index.m3u8",
+      description: "A Johnny Harris / Vox-style documentary in 7 chapters: from $144 thousand of clothing exports in 1976 to nearly $40 billion today, the Korean deal that started it, Rana Plaza, and the next test. Researched and scripted, with every figure checked against sources (UN Comtrade, WTO, BGMEA, ILO). All maps, charts and visuals made in code; AI narration.",
+      tools: ["Three.js", "Canvas", "Neural TTS", "FFmpeg"]
+    },
+    {
       title: "From Invisible to Unforgettable — Vinh Giang × Raj Shamani",
       client: "Spec Edit",
       longform: true,
