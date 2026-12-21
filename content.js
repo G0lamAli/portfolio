@@ -48,6 +48,7 @@ window.SITE = {
        - the next 2 wide videos sit next to it
        - vertical reels (vertical: true) go in the "Short-form" row
        - animations (vertical: true, motion: true) go in the "Motion Graphics" row
+       - long podcasts / documentaries (longform: true) go in the "Long-form" row
        - other wide videos go in the row under it
      Change the order here to change what shows first.
      Play source — use ONE of these:
@@ -69,6 +70,17 @@ window.SITE = {
       hls: "assets/videos/evx-documentary/index.m3u8",
       description: "A full brand film for an electric-bike company: from Dhaka's traffic and pollution to an electric future — vans, charging stations, boats, the app and the launch.",
       tools: ["Google Flow", "Veo 3", "ElevenLabs", "Premiere Pro"]
+    },
+    {
+      title: "From Invisible to Unforgettable — Vinh Giang × Raj Shamani",
+      client: "Spec Edit",
+      longform: true,
+      length: "10:37",
+      thumb: "assets/thumbs/vinh-giang-longform.jpg",
+      preview: "assets/previews/vinh-giang-longform.mp4",
+      hls: "assets/videos/vinh-giang-longform/index.m3u8",
+      description: "A 2.5-hour podcast (Vinh Giang on Figuring Out with Raj Shamani) cut into a 10-minute story: a cold-open hook, 10 chapters, kinetic captions, lower-thirds, about 20 custom motion graphics, punch-in zooms, sound design and a music bed mixed to -14 LUFS. Spec edit · footage © Figuring Out / Raj Shamani.",
+      tools: ["HyperFrames", "WhisperX", "FFmpeg"]
     },
     {
       title: "Binance Wallet Gacha — Christmas",
