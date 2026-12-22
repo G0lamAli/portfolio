@@ -390,8 +390,8 @@ window.SITE = {
 
   // Tools, in labelled groups. Add a new group by copying one line.
   tools: [
-    { group: "Editing & Design", items: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator", "Canva"] },
-    { group: "AI Video Workflow", items: ["Google Flow", "Veo 3", "ElevenLabs", "Claude", "Antigravity"] }
+    { group: "Editing & Design", items: ["Premiere Pro", "After Effects", "CapCut", "Photoshop", "Illustrator", "Canva"] },
+    { group: "AI Video Workflow", items: ["Google Flow", "Veo 3", "Image-to-Video", "ElevenLabs", "Topaz Video AI", "Claude", "ChatGPT", "Gemini", "HyperFrames", "Antigravity"] }
   ],
 
   /* ---------- EXPERIENCE ---------- */
