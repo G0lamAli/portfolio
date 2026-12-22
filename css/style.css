@@ -176,9 +176,14 @@ h1 span { color: var(--accent); }
 .reel-row .vcard.wide { grid-column: span 3; display: flex; }
 .reel-row .vcard.wide .vthumb { aspect-ratio: auto; flex: 1; }
 /* Long-form row: 16:9 cards, two per row on desktop */
-#longRow { grid-auto-columns: calc((100% - 14px) / 2); }
+#longRow { grid-auto-columns: calc((100% - 2 * 14px) / 3); align-items: start; }
 #longRow .vcard.wide { grid-column: auto; display: block; }
 #longRow .vcard.wide .vthumb { aspect-ratio: 16 / 9; }
+#longRow .vthumb .shade { display: none; }
+#longRow .vcap { position: static; padding: 12px 2px 0; color: var(--text); }
+#longRow .vcap h3 { font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#longRow .vcap p { font-size: 13px; color: var(--muted); }
+#longRow .play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
 .more-wrap { display: flex; justify-content: center; margin-top: 28px; }
 .more-link { font-weight: 700; font-size: 15px; color: var(--muted); padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--line); transition: color .2s, border-color .2s; }
 .more-link:hover { color: var(--text); border-color: var(--text); }
@@ -355,7 +360,8 @@ h1 span { color: var(--accent); }
   .wide-row .vcard { scroll-snap-align: start; }
   .reel-row { grid-auto-columns: 42%; margin: 0 -24px; padding: 0 24px; scroll-padding: 0 24px; }
   .reel-row .vcard.wide { grid-column: span 2; }
-  #longRow { grid-auto-columns: 86%; }
+  #longRow { grid-auto-columns: 64%; }
+  #longRow .vcap h3 { font-size: 14px; }
   #longRow .vcard.wide { grid-column: auto; }
   .row-head { margin-top: 36px; }
   .row-head h3 span { display: block; margin: 2px 0 0; }

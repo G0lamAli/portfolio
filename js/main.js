@@ -52,8 +52,8 @@
     const cap = el('div', 'vcap');
     if (kind === 'featured') cap.append(el('span', 'tag', 'Featured'));
     cap.append(el('h3', '', v.title), el('p', '', v.client || ''));
-    th.append(cap);
     card.append(th);
+    (v.longform ? card : th).append(cap); // long-form titles sit under the picture
     addPreview(card, th, v.preview);
     card.addEventListener('click', () => openVideo(v));
     return card;
