@@ -94,6 +94,32 @@ window.SITE = {
       tools: ["HyperFrames", "WhisperX", "FFmpeg"]
     },
     {
+      title: "A Million Ways to Make a Million — Clean Style",
+      client: "Spec Edit",
+      clientLink: "https://www.youtube.com/watch?v=EfzHy1ruPV4",
+      linkLabel: "Original video (CC BY)",
+      longform: true,
+      length: "10:43",
+      thumb: "assets/thumbs/million-ways-clean.jpg",
+      preview: "assets/previews/million-ways-clean.mp4",
+      hls: "assets/videos/million-ways-clean/index.m3u8",
+      description: "A 21-minute talking-head video recut for retention: a new hook, 9 chapters, jump cuts, punch-in zooms, word-by-word captions, pop-up graphics and sound design. This version has a bright, friendly look with pastel cards. Original video by The Mindset Mentor Podcast (Rob Dial), CC BY, shortened and re-edited. Not affiliated with or endorsed by Rob Dial.",
+      tools: ["HyperFrames", "FFmpeg"]
+    },
+    {
+      title: "A Million Ways to Make a Million — Cinematic Style",
+      client: "Spec Edit",
+      clientLink: "https://www.youtube.com/watch?v=EfzHy1ruPV4",
+      linkLabel: "Original video (CC BY)",
+      longform: true,
+      length: "10:43",
+      thumb: "assets/thumbs/million-ways-cinematic.jpg",
+      preview: "assets/previews/million-ways-cinematic.mp4",
+      hls: "assets/videos/million-ways-cinematic/index.m3u8",
+      description: "The same cut in a second look, to show style range: dark cinematic grade, silver and gold type, and dark glass cards. Original video by The Mindset Mentor Podcast (Rob Dial), CC BY, shortened and re-edited. Not affiliated with or endorsed by Rob Dial.",
+      tools: ["HyperFrames", "FFmpeg"]
+    },
+    {
       title: "Binance Wallet Gacha — Christmas",
       client: "Creator contest entry",
       vertical: true,

@@ -270,7 +270,7 @@
           });
           sw.append(b);
         });
-        openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: 'Visit ' + v.client });
+        openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: v.linkLabel || 'Visit ' + v.client });
         info.prepend(sw);
         return;
       }
@@ -280,7 +280,7 @@
       f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = v.title;
       wrap.append(f);
     }
-    openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: 'Visit ' + v.client });
+    openViewer(wrap, v.title, [v.client, v.description].filter(Boolean).join(' — '), v.tools, v.clientLink && { url: v.clientLink, label: v.linkLabel || 'Visit ' + v.client });
   }
   function openImage(d) {
     const img = el('img'); img.src = d.image; img.alt = d.title;
